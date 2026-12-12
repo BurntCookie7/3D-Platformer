@@ -1,2 +1,25 @@
 # 3D Platformer
-A 3d Platformer made in Godot
+A 3d Platformer made in Godot for the Hack Club Terra event
+
+- Mario 64 style retro 3d platformer
+- low poly retro graphics
+
+
+## ⚠️WARNING⚠️
+### This is a work in progress, at this point it is barely even worth playing
+## 
+
+## How to play
+1. Download the source code
+2. Import the code in the Godot Editor (v 4.8)
+3. run the project in the editor
+ 
+
+## Controls
+|Key|Action|
+|-----|-----|
+|W|Forward|
+|A|Left|
+|S|Back|
+|D|Right|
+|Space|Jump|
