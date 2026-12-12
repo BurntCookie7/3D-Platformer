@@ -23,3 +23,4 @@ A 3d Platformer made in Godot for the Hack Club Terra event
 |S|Back|
 |D|Right|
 |Space|Jump|
+|ESC|Unlock Mouse|
