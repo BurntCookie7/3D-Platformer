@@ -5,8 +5,10 @@ A 3d Platformer made in Godot for the Hack Club Terra event
 - low poly retro graphics
 
 
+
 ## ⚠️WARNING⚠️
 ### This is a work in progress, at this point it is barely even worth playing
+### The game does not have the best character controller I am planning on fixing it in the future
 ## 
 
 ## How to play from source
