@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cb0240swycsj5"]
+
+[ext_resource type="Script" uid="uid://lqfanunf3mw7" path="res://addons/godotvmf/entities/prop_static.gd" id="1_xdb2b"]
+
+[node name="PropStatic" type="Node3D" unique_id=869190313]
+script = ExtResource("1_xdb2b")

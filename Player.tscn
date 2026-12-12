@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bhxd27tfuwms5"]
+
+[ext_resource type="Script" uid="uid://ced3elwbqec4i" path="res://Player.gd" id="1_kpjcp"]
+[ext_resource type="PackedScene" uid="uid://bsvc8dpuyrust" path="res://Models/PlayerModel.blend" id="1_xhfnw"]
+
+[sub_resource type="Gradient" id="Gradient_kpjcp"]
+offsets = PackedFloat32Array(0.9751553, 1)
+colors = PackedColorArray(0, 0, 0, 0.67058825, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_63i5o"]
+gradient = SubResource("Gradient_kpjcp")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.73504275, 0.2735043)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xhfnw"]
+radius = 0.5239258
+height = 2.005127
+
+[node name="Node3D" type="CharacterBody3D" unique_id=921167909]
+script = ExtResource("1_kpjcp")
+
+[node name="PlayerModel" parent="." unique_id=1493671868 instance=ExtResource("1_xhfnw")]
+transform = Transform3D(-0.17, 0, -2.5669287e-08, 0, 0.17, 0, 2.5669287e-08, 0, -0.17, 0.007172644, -1.0173385, 0.087237835)
+
+[node name="Skeleton3D" parent="PlayerModel/Armature" parent_id_path=PackedInt32Array(1493671868, 1707769840) index="0" unique_id=1679075934]
+bones/0/position = Vector3(0, -0.6077186, 0)
+bones/1/position = Vector3(1.889202e-10, -0.60771865, -3.5527137e-15)
+bones/1/rotation = Quaternion(0.70712095, 0.001120585, 0.7070909, -0.0011206578)
+bones/3/position = Vector3(-1.475259, -1.84077, 0.10569)
+bones/3/rotation = Quaternion(0.7437408, -0.060847603, 0.6536847, 0.12587154)
+bones/4/rotation = Quaternion(0.07906551, 0.011359691, -0.015040325, 0.9966913)
+bones/6/position = Vector3(1.4752591, -1.8407699, 0.105689995)
+bones/6/rotation = Quaternion(-0.7330433, -0.06396222, 0.66153485, -0.14466548)
+bones/7/rotation = Quaternion(0.113107055, -0.017837549, 0.014667501, 0.9933144)
+bones/9/rotation = Quaternion(0.75007546, -0.013473542, 0.66119504, 0.0051446375)
+
+[node name="Shadow" type="Sprite3D" parent="PlayerModel" unique_id=1092462273]
+transform = Transform3D(-5.882353, -8.8821054e-07, -3.8824917e-14, 0, -2.571258e-07, 5.882353, -8.8821054e-07, 5.882353, 2.571258e-07, 0.042191945, -0.56602764, 0.51316375)
+visible = false
+texture = SubResource("GradientTexture2D_63i5o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1718016062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008744717, 0.0025634766, 0)
+shape = SubResource("CapsuleShape3D_xhfnw")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=894753727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9054855, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=613483990]
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=678781664]
+transform = Transform3D(1, 0, 0, 0, 0.9583226, 0.28568837, 0, -0.28568837, 0.9583226, 0, 1.6149999, 3.315)
+current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=894829244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8665599, 0)
+target_position = Vector3(0, -8.485, 0)
+
+[node name="Decal" type="Decal" parent="." unique_id=1796460605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0772402, 0)
+texture_albedo = SubResource("GradientTexture2D_63i5o")
+
+[editable path="PlayerModel"]

@@ -1,0 +1,14 @@
+[remap]
+
+importer="VMT"
+type="Material"
+uid="uid://d4hgvnepdys02"
+path="res://.godot/imported/Grass.vmt-d6965af936169221bbf0cb181ee2c54d.vmt.res"
+
+[deps]
+
+source_file="res://materials/Grass.vmt"
+dest_files=["res://.godot/imported/Grass.vmt-d6965af936169221bbf0cb181ee2c54d.vmt.res"]
+
+[params]
+

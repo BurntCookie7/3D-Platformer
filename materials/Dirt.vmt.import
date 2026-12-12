@@ -1,0 +1,14 @@
+[remap]
+
+importer="VMT"
+type="Material"
+uid="uid://2w57g0lc01uy"
+path="res://.godot/imported/Dirt.vmt-88625d0032dd3a2ebe57afcfc14c441c.vmt.res"
+
+[deps]
+
+source_file="res://materials/Dirt.vmt"
+dest_files=["res://.godot/imported/Dirt.vmt-88625d0032dd3a2ebe57afcfc14c441c.vmt.res"]
+
+[params]
+

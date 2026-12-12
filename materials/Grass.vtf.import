@@ -1,0 +1,15 @@
+[remap]
+
+importer="VTF"
+type="Texture"
+uid="uid://dctr08cbxshc4"
+path="res://.godot/imported/Grass.vtf-c0c004c344b8015f76c5527021faea39.vtf.res"
+
+[deps]
+
+source_file="res://materials/Grass.vtf"
+dest_files=["res://.godot/imported/Grass.vtf-c0c004c344b8015f76c5527021faea39.vtf.res"]
+
+[params]
+
+srgb_conversion_method=1

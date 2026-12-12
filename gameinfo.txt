@@ -1,0 +1,21 @@
+"GameInfo"
+{
+	game		"3D Platformer"
+	title		"3D Platformer"
+	type		singleplayer_only
+
+	FileSystem
+	{
+		SteamAppId				243730
+				SearchPaths
+		{
+			game+mod			|gameinfo_path|.
+			game				"D:\SteamLibrary\steamapps\common\Source SDK Base 2013 Singleplayer\hl2\hl2_textures.vpk"
+			game				"D:\SteamLibrary\steamapps\common\Source SDK Base 2013 Singleplayer\hl2\hl2_misc.vpk"
+			game				"D:\SteamLibrary\steamapps\common\Source SDK Base 2013 Singleplayer\hl2"
+			platform			"D:\SteamLibrary\steamapps\common\Source SDK Base 2013 Singleplayer\platform\platform_misc.vpk"
+			platform			"D:\SteamLibrary\steamapps\common\Source SDK Base 2013 Singleplayer\platform"
+		}
+	}
+
+}

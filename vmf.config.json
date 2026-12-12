@@ -1,0 +1,31 @@
+{
+	"gameInfo": {
+		"game": "Godot",
+		"title": "Godot Project"
+	},
+	"import": {
+		"scale": 0.03125,
+		"generateCollision": true,
+		"lightmapScale": 1.0,
+		"entitiesFolder": "res://entities",
+		"instancesFolder": "res://instances",
+		"geometryFolder": "res://geometry"
+	},
+	"materials": {
+		"importMode": 1,
+		"targetFolder": "res://materials",
+		"defaultTextureSize": 512,
+		"fallbackMaterial": "",
+		"ignore": [
+			"tools/toolsnodraw",
+			"tools/toolsskybox",
+			"tools/toolsclip",
+			"tools/toolsplayerclip",
+			"tools/toolstrigger"
+		]
+	},
+	"models": {
+		"importMode": 1,
+		"targetFolder": "res://models"
+	}
+}

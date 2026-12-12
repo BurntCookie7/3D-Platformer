@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bhxd27tfuwms5"]
+
+[ext_resource type="Script" uid="uid://ced3elwbqec4i" path="res://Player.gd" id="1_kpjcp"]
+[ext_resource type="PackedScene" uid="uid://bsvc8dpuyrust" path="res://Models/PlayerModel.blend" id="1_xhfnw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xhfnw"]
+radius = 0.5239258
+height = 2.005127
+
+[node name="Node3D" type="CharacterBody3D" unique_id=921167909]
+script = ExtResource("1_kpjcp")
+
+[node name="PlayerModel" parent="." unique_id=1493671868 instance=ExtResource("1_xhfnw")]
+transform = Transform3D(-0.17, 0, -2.5669287e-08, 0, 0.17, 0, 2.5669287e-08, 0, -0.17, 0.007172644, -1.0173385, 0.087237835)
+
+[node name="Skeleton3D" parent="PlayerModel/Armature" parent_id_path=PackedInt32Array(1493671868, 652260219) index="0" unique_id=1294412642]
+bones/0/position = Vector3(0, -0.6077186, 0)
+bones/1/position = Vector3(1.889202e-10, -0.60771865, -3.5527137e-15)
+bones/1/rotation = Quaternion(0.70712095, 0.001120585, 0.7070909, -0.0011206578)
+bones/3/position = Vector3(-1.475259, -1.84077, 0.10569)
+bones/3/rotation = Quaternion(0.7437408, -0.060847603, 0.6536847, 0.12587154)
+bones/4/rotation = Quaternion(0.0790655, 0.011359691, -0.015040324, 0.9966912)
+bones/6/position = Vector3(1.4752591, -1.8407699, 0.105689995)
+bones/6/rotation = Quaternion(-0.7330433, -0.06396222, 0.66153485, -0.14466548)
+bones/7/rotation = Quaternion(0.113107055, -0.017837549, 0.014667501, 0.9933144)
+
+[node name="Bone" parent="PlayerModel/Armature/Skeleton3D" index="0" unique_id=2116692011]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -0.6077186, 0)
+
+[node name="Bone_002" parent="PlayerModel/Armature/Skeleton3D" index="1" unique_id=544524842]
+transform = Transform3D(4.2418065e-05, -0.011903883, 0.999929, -6.7590736e-07, -0.99992913, -0.011903885, 0.9999999, -1.6929783e-07, -4.2542626e-05, 0.00880761, -3.3864896, -4.923627e-07)
+
+[node name="Bone_001" parent="PlayerModel/Armature/Skeleton3D" index="2" unique_id=523310961]
+transform = Transform3D(4.2438503e-05, 0.0031695913, 0.9999948, -3.5623085e-08, -0.99999493, 0.0031695915, 0.9999999, -1.7031559e-07, -4.255771e-05, 1.889202e-10, -0.60771865, -3.5527137e-15)
+
+[node name="Bone_001_L_002" parent="PlayerModel/Armature/Skeleton3D" index="3" unique_id=1198125269]
+transform = Transform3D(0.1211318, -0.103370324, 0.9872393, 0.10775662, -0.98731613, -0.116599776, 0.98677045, 0.12050554, -0.10845659, -1.8916097, -4.243453, 0.38707584)
+
+[node name="Bone_001_L_001" parent="PlayerModel/Armature/Skeleton3D" index="4" unique_id=1096938220]
+transform = Transform3D(0.1211317, -0.096873194, 0.9878981, 0.107756846, -0.98806185, -0.11010188, 0.98677045, 0.11978963, -0.10924691, -1.7619219, -2.9206924, 0.22670843)
+
+[node name="Bone_001_L" parent="PlayerModel/Armature/Skeleton3D" index="5" unique_id=533451922]
+transform = Transform3D(0.13798785, -0.25507027, 0.9570259, 0.074050896, -0.96090794, -0.26678187, 0.9876619, 0.10768131, -0.11370551, -1.475259, -1.84077, 0.10569)
+
+[node name="Bone_001_R_002" parent="PlayerModel/Armature/Skeleton3D" index="6" unique_id=1399475331]
+transform = Transform3D(0.08672625, 0.06715645, -0.9939659, -0.13287081, -0.9880316, -0.07834879, -0.9873317, 0.138864, -0.076765135, 1.8769063, -4.2317715, 0.43416637)
+
+[node name="Bone_001_R_001" parent="PlayerModel/Armature/Skeleton3D" index="7" unique_id=1299303615]
+transform = Transform3D(0.086726144, 0.060615852, -0.9943863, -0.13287103, -0.9885257, -0.07184701, -0.9873317, 0.13835618, -0.07767692, 1.7957577, -2.9083898, 0.24894312)
+
+[node name="Bone_001_R" parent="PlayerModel/Armature/Skeleton3D" index="8" unique_id=360150611]
+transform = Transform3D(0.116561055, 0.28517663, -0.951361, -0.09762835, -0.9499614, -0.29671854, -0.9883735, 0.12746564, -0.082887165, 1.4752591, -1.8407699, 0.105689995)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1718016062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008744717, 0.0025634766, 0)
+shape = SubResource("CapsuleShape3D_xhfnw")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=894753727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9054855, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=613483990]
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=678781664]
+transform = Transform3D(1, 0, 0, 0, 0.9583226, 0.28568837, 0, -0.28568837, 0.9583226, 0, 1.6149999, 3.315)
+current = true
+
+[editable path="PlayerModel"]

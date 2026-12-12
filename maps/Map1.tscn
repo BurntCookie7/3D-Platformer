@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://rouciq4p6vt5"]
+
+[ext_resource type="ArrayMesh" uid="uid://kgojjtqppdih" path="res://geometry/c304sfl21aqba_import.mesh" id="2_leg4e"]
+[ext_resource type="Texture2D" uid="uid://dctr08cbxshc4" path="res://materials/Grass.vtf" id="2_oicbt"]
+[ext_resource type="Shape3D" uid="uid://c0rb1yt3a10gc" path="res://geometry/c304sfl21aqba_collision_surface_prop_default.res" id="3_yjsm0"]
+[ext_resource type="Material" uid="uid://dpte552oynx8g" path="res://VertexPaints/Grass.tres" id="4_63i5o"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sgdwn"]
+sky_top_color = Color(0, 0.45049304, 0.8151721, 1)
+sky_horizon_color = Color(0.58989096, 0.706641, 0.7442593, 1)
+
+[sub_resource type="Sky" id="Sky_g47tn"]
+sky_material = SubResource("ProceduralSkyMaterial_sgdwn")
+
+[sub_resource type="Environment" id="Environment_sgdwn"]
+background_mode = 2
+background_energy_multiplier = 0.38
+sky = SubResource("Sky_g47tn")
+ambient_light_source = 2
+ambient_light_color = Color(0.6941206, 0.6941206, 0.6941205, 1)
+reflected_light_source = 1
+adjustment_enabled = true
+adjustment_brightness = 0.8
+adjustment_saturation = 1.5
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_sgdwn"]
+exposure_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_03604"]
+albedo_texture = ExtResource("2_oicbt")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+metadata/details = {
+"$basetexture": "Grass"
+}
+
+[node name="Node3D" type="Node3D" unique_id=1517716041]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=484638312]
+transform = Transform3D(1, 0, 0, 0, -0.028253177, 0.9996008, 0, -0.9996008, -0.028253177, 0, 24, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=341143175]
+environment = SubResource("Environment_sgdwn")
+camera_attributes = SubResource("CameraAttributesPractical_sgdwn")
+
+[node name="Geometry" type="MeshInstance3D" parent="." unique_id=1707547875]
+material_override = SubResource("StandardMaterial3D_03604")
+mesh = ExtResource("2_leg4e")
+surface_material_override/0 = ExtResource("4_63i5o")
+
+[node name="surface_prop_default" type="StaticBody3D" parent="Geometry" unique_id=529719790]
+metadata/surface_prop = "default"
+
+[node name="collision" type="CollisionShape3D" parent="Geometry/surface_prop_default" unique_id=481130870]
+shape = ExtResource("3_yjsm0")

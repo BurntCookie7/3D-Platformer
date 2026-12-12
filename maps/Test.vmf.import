@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://c304sfl21aqba"
+path="res://.godot/imported/Test.vmf-18eea96849e19a545191afec95595b1f.tres"
+
+[deps]
+
+source_file="res://maps/Test.vmf"
+dest_files=["res://.godot/imported/Test.vmf-18eea96849e19a545191afec95595b1f.tres"]
+
+[params]
+

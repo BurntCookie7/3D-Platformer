@@ -1,0 +1,15 @@
+[remap]
+
+importer="VTF"
+type="Texture"
+uid="uid://cg0crbqddjkrv"
+path="res://.godot/imported/Dirt.vtf-557c05499b4ca98d5ccf75ab04e29997.vtf.res"
+
+[deps]
+
+source_file="res://materials/Dirt.vtf"
+dest_files=["res://.godot/imported/Dirt.vtf-557c05499b4ca98d5ccf75ab04e29997.vtf.res"]
+
+[params]
+
+srgb_conversion_method=1
