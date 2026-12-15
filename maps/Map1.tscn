@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://rouciq4p6vt5"]
 
-[ext_resource type="ArrayMesh" uid="uid://kgojjtqppdih" path="res://geometry/c304sfl21aqba_import.mesh" id="2_leg4e"]
 [ext_resource type="Texture2D" uid="uid://dctr08cbxshc4" path="res://materials/Grass.vtf" id="2_oicbt"]
-[ext_resource type="Shape3D" uid="uid://c0rb1yt3a10gc" path="res://geometry/c304sfl21aqba_collision_surface_prop_default.res" id="3_yjsm0"]
-[ext_resource type="Material" uid="uid://dpte552oynx8g" path="res://VertexPaints/Grass.tres" id="4_63i5o"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sgdwn"]
 sky_top_color = Color(0, 0.45049304, 0.8151721, 1)
@@ -14,11 +11,14 @@ sky_material = SubResource("ProceduralSkyMaterial_sgdwn")
 
 [sub_resource type="Environment" id="Environment_sgdwn"]
 background_mode = 2
-background_energy_multiplier = 0.38
 sky = SubResource("Sky_g47tn")
 ambient_light_source = 2
-ambient_light_color = Color(0.6941206, 0.6941206, 0.6941205, 1)
+ambient_light_color = Color(1, 1, 1, 1)
 reflected_light_source = 1
+sdfgi_use_occlusion = true
+sdfgi_cascades = 1
+sdfgi_y_scale = 0
+sdfgi_energy = 23.725
 adjustment_enabled = true
 adjustment_brightness = 0.8
 adjustment_saturation = 1.5
@@ -26,12 +26,20 @@ adjustment_saturation = 1.5
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_sgdwn"]
 exposure_multiplier = 2.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_03604"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2y0ru"]
+shading_mode = 2
 albedo_texture = ExtResource("2_oicbt")
-uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_scale = Vector3(10.54, 10.54, 10.54)
 metadata/details = {
 "$basetexture": "Grass"
 }
+
+[sub_resource type="BoxMesh" id="BoxMesh_oicbt"]
+material = SubResource("StandardMaterial3D_2y0ru")
+size = Vector3(44, 2.0216064, 44)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_63i5o"]
+size = Vector3(44.039673, 1.9984283, 44.00403)
 
 [node name="Node3D" type="Node3D" unique_id=1517716041]
 
@@ -42,13 +50,35 @@ transform = Transform3D(1, 0, 0, 0, -0.028253177, 0.9996008, 0, -0.9996008, -0.0
 environment = SubResource("Environment_sgdwn")
 camera_attributes = SubResource("CameraAttributesPractical_sgdwn")
 
-[node name="Geometry" type="MeshInstance3D" parent="." unique_id=1707547875]
-material_override = SubResource("StandardMaterial3D_03604")
-mesh = ExtResource("2_leg4e")
-surface_material_override/0 = ExtResource("4_63i5o")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=150072163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.046432495, -0.99808884, 0.0012512207)
+layers = 2
+mesh = SubResource("BoxMesh_oicbt")
 
-[node name="surface_prop_default" type="StaticBody3D" parent="Geometry" unique_id=529719790]
-metadata/surface_prop = "default"
+[node name="Collision" type="StaticBody3D" parent="MeshInstance3D" unique_id=1820432225]
 
-[node name="collision" type="CollisionShape3D" parent="Geometry/surface_prop_default" unique_id=481130870]
-shape = ExtResource("3_yjsm0")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/Collision" unique_id=79032447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01776123, 0.0002822876, 0.0014038086)
+shape = SubResource("BoxShape3D_63i5o")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=595437976]
+transform = Transform3D(0.37596983, 0, 0, 0, 1, 0, 0, 0, 0.37596983, 13.663345, 0.8819332, 13.745003)
+layers = 2
+mesh = SubResource("BoxMesh_oicbt")
+
+[node name="Collision" type="StaticBody3D" parent="MeshInstance3D2" unique_id=395244178]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/Collision" unique_id=882497878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01776123, 0.0002822876, 0.0014038086)
+shape = SubResource("BoxShape3D_63i5o")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=385512803]
+transform = Transform3D(0.41431585, 0, 0, 0, 1, 0, 0, 0, 0.41431585, 12.833988, -0.016589165, 12.885599)
+layers = 2
+mesh = SubResource("BoxMesh_oicbt")
+
+[node name="Collision" type="StaticBody3D" parent="MeshInstance3D3" unique_id=1334731990]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D3/Collision" unique_id=1733256051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01776123, 0.0002822876, 0.0014038086)
+shape = SubResource("BoxShape3D_63i5o")
