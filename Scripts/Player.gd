@@ -5,10 +5,11 @@ extends CharacterBody3D
 @onready var raycast: RayCast3D = $RayCast3D
 @onready var shadow: Decal = $PlayerModel/Shadow
 @onready var jumpRay: RayCast3D = $PlayerModel/JumpRay
+@onready var landingDust: GPUParticles3D = $PlayerModel/JumpRay/GPUParticles3D
 
 
 const MAXSPEED = 300
-const NORMALACCEL = 30.0
+const NORMALACCEL = 10.0
 var ACCELERATION = 30.0
 const DEACCELERATION = 100.0
 const JUMP_VELOCITY = 10.0
@@ -20,7 +21,10 @@ var movementState: MovementState
 var vertical_camera_clamps: Vector2 = Vector2(-80, 40)
 var timesJumped: int = 0
 var canJump: bool = true
-
+var landed: bool = false
+var wasOnFloor: bool = false
+var normalScale: Vector3 = scale
+var fallStretch: float = 0.18
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -44,6 +48,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		landed = false
+	if not is_on_floor() and velocity.y < -9:
+		squashAndStretch(Vector3(0.17, fallStretch, 0.17), 0.2)
+		fallStretch += 0.01
+	else:
+		scale = normalScale
+		landed = true
 
 	# Handle jump.
 	if Input.is_action_just_pressed("Space") and canJump:
@@ -84,12 +95,16 @@ func _physics_process(delta: float) -> void:
 	CURRENTSPEED = clamp(CURRENTSPEED, 0, MAXSPEED)
 	#print("Velocity: ", velocity, " AverageVel: ", averageVelocity, " CurrentSpeed: ", CURRENTSPEED, " State: ", MovementState.find_key(movementState))
 	#raycastManager()
-	print(canJump)
+	print(velocity.y)
 	move_and_slide()
+	if is_on_floor() and not wasOnFloor:
+		squashAndStretch(Vector3(0.17, clamp(0.15-abs(fallStretch/10), 0, 0.15), 0.17), 0.2)
+		fallStretch = 0.18
+	wasOnFloor = is_on_floor()
 	raycastHandler()
-	update_state(input_dir != Vector2.ZERO)
+	updateState(input_dir != Vector2.ZERO)
 
-func update_state(has_input: bool):
+func updateState(has_input: bool):
 	var next := movementState
 	
 	if not is_on_floor():
@@ -128,7 +143,7 @@ func update_state(has_input: bool):
 		animation_player.speed_scale = 1.0
 		if ACCELERATION == NORMALACCEL:
 			ACCELERATION /= 2
-	else: 
+	else:
 		animation_player.speed_scale = 1.0
 		ACCELERATION = NORMALACCEL
 
@@ -140,7 +155,13 @@ func changeState(state: MovementState):
 		MovementState.ENTERMOVE:	animation_player.play("ENTERMOVE")
 		MovementState.EXITMOVE:	animation_player.play("EXITMOVE")
 		MovementState.WALKING:	animation_player.play("WALK")
-		
+
+func squashAndStretch(strechedScale: Vector3, duration: float):
+	var squashTween: Tween = create_tween()
+	squashTween.set_ease(Tween.EASE_OUT)
+	squashTween.tween_property(player_model, "scale", strechedScale, duration)
+	squashTween.tween_property(player_model, "scale", Vector3(0.17, 0.17, 0.17), duration)
+
 func raycastHandler():
 	#var collisionPoint = raycast.get_collision_point()
 	#var distanceFromCollisionPoint: float = player_model.global_position.distance_to(collisionPoint)

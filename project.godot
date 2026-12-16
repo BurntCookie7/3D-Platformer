@@ -375,7 +375,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*uid://bnikgfgfsc50q"
-CyclopsAutoload="*res://addons/cyclops_level_builder/cyclops_autoload.tscn"
 
 [display]
 
@@ -386,7 +385,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/cyclops_level_builder/plugin.cfg", "res://addons/func_godot/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/godotvmf/plugin.cfg", "res://addons/inspector_tabs/plugin.cfg", "res://addons/script-tabs/plugin.cfg", "res://addons/xesa/ExposeThemProperties/plugin.cfg")
+enabled=PackedStringArray("res://addons/func_godot/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/inspector_tabs/plugin.cfg", "res://addons/script-tabs/plugin.cfg", "res://addons/xesa/ExposeThemProperties/plugin.cfg")
 
 [input]
 

@@ -19,4 +19,4 @@ func _physics_process(delta: float) -> void:
 		global_position.y = lerp(global_position.y, target.y + cameraVertOffset, 1.0 - exp(-6.0 * delta))
 		if player.global_position.y == target.y + cameraVertOffset:
 			atHeight = true
-	print(global_position.y - target.y)
+	#print(global_position.y - target.y)
