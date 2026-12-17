@@ -13,6 +13,7 @@ const NORMALMAXSPEED = 500
 var MAXSPEED = 500
 const NORMALACCEL = 30.0
 var ACCELERATION = 30.0
+const AIRSTRAFESPEED = 5.0
 const DEACCELERATION = 100.0
 const JUMP_VELOCITY = 10.0
 const TURNSPEED = 10.0
@@ -93,7 +94,7 @@ func _physics_process(delta: float) -> void:
 		landed = false
 	if not is_on_floor() and velocity.y < -9:
 		squashAndStretch(Vector3(0.17, fallStretch, 0.17), 0.2)
-		fallStretch += 0.01
+		fallStretch += 0.005
 	else:
 		scale = normalScale
 		landed = true
@@ -109,6 +110,8 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 	if Input.is_action_just_released("Space") and velocity.y > 0 and not longJumping:
 		velocity.y = 0
+	
+	
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -118,12 +121,12 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("A", "D", "W", "S")
 	#var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	var target_dir = right * input_dir.x + forward * -input_dir.y
-	
+		
 	var horizontal: Vector3 = Vector3(velocity.x, 0, velocity.z)
 	facing = player_model.global_basis.z.normalized()
 	if target_dir.length() > 0.01:
 		target_dir = target_dir.normalized()
-		
+			
 		var target_angle = atan2(target_dir.x, target_dir.z)
 		var diff = angle_difference(player_model.rotation.y, target_angle)
 		if abs(diff) > BACKWARDANGLE:
@@ -154,6 +157,7 @@ func _physics_process(delta: float) -> void:
 	CURRENTSPEED = Vector2(velocity.x, velocity.z).length()
 	CURRENTSPEED = clamp(CURRENTSPEED, 0, MAXSPEED)
 	print("Velocity: ", velocity, " AverageVel: ", averageVelocity, " CurrentSpeed: ", CURRENTSPEED, " State: ", MovementState.find_key(movementState))
+	updateState(input_dir != Vector2.ZERO)
 	#raycastManager()
 	#print(crouching)#velocity)
 	move_and_slide()
@@ -165,7 +169,6 @@ func _physics_process(delta: float) -> void:
 			longJumping = false
 	wasOnFloor = is_on_floor()
 	raycastHandler()
-	updateState(input_dir != Vector2.ZERO)
 
 func updateState(has_input: bool):
 	has_input = has_input
