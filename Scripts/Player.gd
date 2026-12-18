@@ -29,6 +29,8 @@ const CAMHEIGHT = 3.0
 const CAMLOOKHEIGHT = 1.0
 const CAMFOLLOW = 4.0
 const CAMSWING = 1.5
+const crouchingCollision = preload("res://Player/Crouching.tres")
+const normalCollision = preload("res://Player/Normal.tres")
 enum MovementState{IDLE, ENTERMOVE, WALKING, EXITMOVE, JUMPING, LONGJUMP, CROUCHIDLE, CROUCHWALK, ENTERCROUCH}
 var reverseSide: float = 0.0
 var CURRENTSPEED = 00
@@ -44,14 +46,22 @@ var lastInputTime: float = 0.0
 var anyKeyReleased: bool = false
 var turnAround: bool = false
 var crouching: bool = false
-var collisionDefaultPosition = null
+var collisionCrouchOffset = -0.434
+var standingColY: float
+var standingHeight: float
 var facing
 var has_input: bool = false
 var longJumping: bool = false
+var modelYaw = 0.0
+var floorNormal: Vector3 = Vector3.UP
 
 func _ready() -> void:
+	Global.player = self
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera.top_level = true
+	standingColY = collision.position.y
+	collision.shape = normalCollision
+	modelYaw = player_model.rotation.y
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -102,9 +112,9 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("Space") and canJump:
 		if crouching:
-			velocity.y = LONGJUMPFORCE
-			velocity.z = facing.z * LONGJUMPFORCE*2
-			velocity.x = facing.x * LONGJUMPFORCE*2
+			var jumpDir = player_model.global_basis.z.normalized()
+			velocity = jumpDir * LONGJUMPFORCE * 2.0
+			velocity.y = max(velocity.y + LONGJUMPFORCE, LONGJUMPFORCE * 0.5)
 			longJumping = true
 		else:
 			velocity.y = JUMP_VELOCITY
@@ -123,23 +133,23 @@ func _physics_process(delta: float) -> void:
 	var target_dir = right * input_dir.x + forward * -input_dir.y
 		
 	var horizontal: Vector3 = Vector3(velocity.x, 0, velocity.z)
-	facing = player_model.global_basis.z.normalized()
+	facing = Vector3(sin(modelYaw), 0, cos(modelYaw))
 	if target_dir.length() > 0.01:
 		target_dir = target_dir.normalized()
 			
 		var target_angle = atan2(target_dir.x, target_dir.z)
-		var diff = angle_difference(player_model.rotation.y, target_angle)
+		var diff = angle_difference(modelYaw, target_angle)
 		if abs(diff) > BACKWARDANGLE:
 			if reverseSide == 0.0:
 				var fwdAngle = atan2(forward.x, forward.z)
-				reverseSide = sign(angle_difference(player_model.rotation.y, fwdAngle))
+				reverseSide = sign(angle_difference(modelYaw, fwdAngle))
 				if reverseSide == 0.0:
 					reverseSide = 1.0
 			diff = reverseSide * abs(diff)
 		#else:
 		#	reverseSide = 0.0
 		var step = TURNSPEED * delta
-		player_model.rotation.y += clamp(diff, -step, step)
+		modelYaw += clamp(diff, -step, step)
 
 		#player_model.rotation_degrees.z = rotate_toward(player_model.rotation_degrees.z, rad_to_deg(target_angle), TURNSPEED)
 		#player_model.rotation_degrees.z = clamp(player_model.rotation_degrees.z, movementTiltDeg, -movementTiltDeg)
@@ -156,11 +166,13 @@ func _physics_process(delta: float) -> void:
 	var averageVelocity = (velocity.x + velocity.z) / 2
 	CURRENTSPEED = Vector2(velocity.x, velocity.z).length()
 	CURRENTSPEED = clamp(CURRENTSPEED, 0, MAXSPEED)
-	print("Velocity: ", velocity, " AverageVel: ", averageVelocity, " CurrentSpeed: ", CURRENTSPEED, " State: ", MovementState.find_key(movementState))
+	#print("Velocity: ", velocity, " AverageVel: ", averageVelocity, " CurrentSpeed: ", CURRENTSPEED, " State: ", MovementState.find_key(movementState))
 	updateState(input_dir != Vector2.ZERO)
+	updateCollision()
 	#raycastManager()
 	#print(crouching)#velocity)
 	move_and_slide()
+	updateTilt(delta)
 	updateCamera(delta)
 	if is_on_floor() and not wasOnFloor:
 		squashAndStretch(Vector3(0.17, clamp(0.17-abs(fallStretch/10), 0, 0.15), 0.17), 0.2)
@@ -296,3 +308,17 @@ func updateCamera(delta: float):
 	
 	camera.global_position = camera.global_position.lerp(desired, 1.0 - exp(-CAMFOLLOW * delta))
 	camera.look_at(target + Vector3.UP * CAMLOOKHEIGHT)
+	
+func updateCollision():
+	if crouching:
+		collision.shape = crouchingCollision
+		collision.position.y = standingColY + collisionCrouchOffset
+	else:
+		collision.shape = normalCollision
+		collision.position.y = standingColY
+
+func updateTilt(delta):
+	var target = get_floor_normal() if is_on_floor() else Vector3.UP
+	floorNormal = floorNormal.slerp(target, 1.0-exp(-12.0 * delta)).normalized()
+	print(floorNormal)
+	player_model.quaternion = Quaternion(Vector3.UP, floorNormal) * Quaternion(Vector3.UP, modelYaw)

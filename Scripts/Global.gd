@@ -6,6 +6,7 @@ var unlocks: Dictionary[StringName, bool] = {
 }
 
 
+var player: Node3D
 
 func _ready() -> void:
 	if FileAccess.file_exists("user://SaveData.cfg"):
